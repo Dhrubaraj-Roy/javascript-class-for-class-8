@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: localhost:3000/problem/run/6ae6d3616d8a695c44242a4f
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "language": "cpp",
+      "code": "#include <iostream>\n#include <vector>\n#include <unordered_map>\nusing namespace std;\n\nint main() {\n    int n, target;\n    if (cin >> n >> target) {\n        vector<int> nums(n);\n        unordered_map<int, int> seen;\n        for (int i = 0; i < n; i++) cin >> nums[i];\n        for (int i = 0; i < n; i++) {\n            int diff = target - nums[i];\n            if (seen.find(diff) != seen.end()) {\n                cout << seen[diff] << \" \" << i << endl;\n                return 0;\n            }\n            seen[nums[i]] = i;\n        }\n    }\n    return 0;\n}"
+    }
+order: 10000

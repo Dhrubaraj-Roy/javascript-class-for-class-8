@@ -1,0 +1,13 @@
+$kind: http-request
+description: ""
+url: localhost:3000/register
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "firstName":"Dhrubaraj",
+        "emailId":"dhrubaraj@gmail.com",
+        "password":"Dhruba123@"
+    }
+order: 1000

@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: localhost:3000/submit/6ae5992692926f17e79b9daa
+method: POST
+body:
+  type: json
+  content: |-
+    {
+          "language": "python",
+          "code": "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    target = int(input_data[1])\n    nums = [int(x) for x in input_data[2:2+n]]\n    \n    # Write your solution here\n    pass\n\nif __name__ == \"__main__\":\n    solve()\n"
+        }
+order: 9000

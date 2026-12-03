@@ -1,5 +1,5 @@
 $kind: http-request
 description: ""
-url: localhost:3000/user/user
+url: localhost:3000/problem/solved
 method: GET
-order: 2000
+order: 11000

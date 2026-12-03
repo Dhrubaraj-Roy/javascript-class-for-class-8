@@ -1,0 +1,6 @@
+$kind: http-request
+name: delete/6ae599fa711b4650cab3ad31
+description: ""
+url: localhost:3000/problem/delete/6ae599fa711b4650cab3ad31
+method: DELETE
+order: 6000

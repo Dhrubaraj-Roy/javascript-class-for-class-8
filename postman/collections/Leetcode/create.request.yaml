@@ -1,0 +1,68 @@
+$kind: http-request
+description: ""
+url: localhost:3000/problem/create
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "title": "Sum of Two Numbers",
+      "description": "Given two integers a and b from standard input, compute and print their sum.",
+      "difficulty": "easy",
+      "tags": ["math", "basics"],
+      "visibleTestCases": [
+        {
+          "input": "3 5",
+          "output": "8\n",
+          "explanation": "3 + 5 = 8"
+        },
+        {
+          "input": "10 20",
+          "output": "30\n",
+          "explanation": "10 + 20 = 30"
+        }
+      ],
+      "hiddenTestCases": [
+        {
+          "input": "-5 15",
+          "output": "10\n"
+        },
+        {
+          "input": "100 200",
+          "output": "300\n"
+        },
+        {
+          "input": "0 0",
+          "output": "0\n"
+        }
+      ],
+      "startCode": [
+        {
+          "language": "python",
+          "initialCode": "a, b = map(int, input().split())\n# Write your code here and print the sum\n"
+        },
+        {
+          "language": "cpp",
+          "initialCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    // Write your code here\n    return 0;\n}\n"
+        },
+        {
+          "language": "java",
+          "initialCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        // Write your code here\n    }\n}\n"
+        }
+      ],
+      "referenceSolution": [
+        {
+          "language": "python",
+          "completeCode": "a, b = map(int, input().split())\nprint(a + b)"
+        },
+        {
+          "language": "cpp",
+          "completeCode": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    if (cin >> a >> b) {\n        cout << a + b << endl;\n    }\n    return 0;\n}"
+        },
+        {
+          "language": "java",
+          "completeCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (sc.hasNextInt()) {\n            int a = sc.nextInt();\n            int b = sc.nextInt();\n            System.out.println(a + b);\n        }\n    }\n}"
+        }
+      ]
+    }
+order: 4000

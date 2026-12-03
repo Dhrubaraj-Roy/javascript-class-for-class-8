@@ -1,0 +1,57 @@
+$kind: http-request
+name: update/6ae599fa711b4650cab3ad31
+description: ""
+url: localhost:3000/problem/update/6ae599fa711b4650cab3ad31
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+      "title": "sum of two number",
+      "description": "Given an array of int nums and an integer target, return indices of the two numbers such that they add up to target.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\nInput Format:\n- First line: n target (where n is the size of the array and target is the desired sum)\n- Second line: n space-separated integers representing the array\n\nOutput Format:\n- Print the two space-separated 0-based indices on a single line.",
+      "difficulty": "easy",
+      "tags": ["array", "hash-table"],
+      "visibleTestCases": [
+        {
+          "input": "4 9\n2 7 11 15",
+          "output": "0 1\n",
+          "explanation": "nums[0] + nums[1] == 2 + 7 == 9, so the indices are 0 1."
+        },
+        {
+          "input": "3 6\n3 2 4",
+          "output": "1 2\n",
+          "explanation": "nums[1] + nums[2] == 2 + 4 == 6, so the indices are 1 2."
+        }
+      ],
+      "hiddenTestCases": [
+        {
+          "input": "2 6\n3 3",
+          "output": "0 1\n"
+        },
+        {
+          "input": "4 0\n-3 4 3 90",
+          "output": "0 2\n"
+        }
+      ],
+      "startCode": [
+        {
+          "language": "python",
+          "initialCode": "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    target = int(input_data[1])\n    nums = [int(x) for x in input_data[2:2+n]]\n    \n    # Write your solution here\n    pass\n\nif __name__ == \"__main__\":\n    solve()\n"
+        },
+        {
+          "language": "cpp",
+          "initialCode": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, target;\n    if (cin >> n >> target) {\n        vector<int> nums(n);\n        for (int i = 0; i < n; i++) {\n            cin >> nums[i];\n        }\n        // Write your solution here\n    }\n    return 0;\n}\n"
+        }
+      ],
+      "referenceSolution": [
+        {
+          "language": "python",
+          "completeCode": "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    target = int(input_data[1])\n    nums = [int(x) for x in input_data[2:2+n]]\n    seen = {}\n    for i, num in enumerate(nums):\n        diff = target - num\n        if diff in seen:\n            print(f\"{seen[diff]} {i}\")\n            return\n        seen[num] = i\n\nif __name__ == \"__main__\":\n    solve()\n"
+        },
+        {
+          "language": "cpp",
+          "completeCode": "#include <iostream>\n#include <vector>\n#include <unordered_map>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n, target;\n    if (!(cin >> n >> target)) return 0;\n    vector<int> nums(n);\n    unordered_map<int, int> seen;\n    for (int i = 0; i < n; i++) {\n        cin >> nums[i];\n    }\n    for (int i = 0; i < n; i++) {\n        int diff = target - nums[i];\n        if (seen.find(diff) != seen.end()) {\n            cout << seen[diff] << \" \" << i << \"\\n\";\n            return 0;\n        }\n        seen[nums[i]] = i;\n    }\n    return 0;\n}\n"
+        }
+      ]
+    }
+order: 5000

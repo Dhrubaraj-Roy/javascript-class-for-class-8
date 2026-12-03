@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: localhost:3000/problem/getAll
+method: GET
+order: 8000

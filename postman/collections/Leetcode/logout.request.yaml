@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: localhost:3000/logout
+method: POST
+body:
+  type: json
+  content: ""
+order: 2000
